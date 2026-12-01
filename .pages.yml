@@ -24,7 +24,7 @@ content:
       label: "Pôle (texte du bandeau, ex : Culturel)"
       type: select
       options:
-       values: [Culturel, Bien-être, Social, Associatif]
+       values: [Culturel, Bien-être, Social, Associatif, Partenariats]
     - name: image
       label: Image (affiche)
       type: image
