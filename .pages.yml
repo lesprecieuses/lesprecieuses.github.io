@@ -40,7 +40,7 @@ content:
         - value: "50% 50%"
           label: Centre
     - name: date_label
-      label: Date affichée à la place de la date (optionnel, ex : Hiver 2025)
+      label: "Date affichée à la place de la date (optionnel, ex : Hiver 2025)"
       type: string
     - name: credits
       label: Crédits photo (nom du photographe ou de la photographe)
@@ -60,7 +60,7 @@ content:
       type: string
       required: true
     - name: category
-      label: Catégorie (petit texte coloré, ex : Mariage)
+      label: "Catégorie (petit texte coloré, ex : Mariage)"
       type: string
     - name: couleur
       label: Couleur du titre de catégorie
@@ -71,10 +71,10 @@ content:
       label: Sous-titre
       type: string
     - name: info
-      label: Info (petite ligne, ex : Photos : Art Swan)
+      label: "Info (petite ligne, ex : Photos : Art Swan)"
       type: string
     - name: credits
-      label: Crédits photo (nom du photographe, ex : Art Swan)
+      label: "Crédits photo (nom du photographe, ex : Art Swan)"
       type: string
       required: true
     - name: description
@@ -98,3 +98,49 @@ content:
       label: Photos de la galerie
       type: image
       list: true
+
+ - name: retours_culturels
+   label: Retours culturels (page Pôle culturel)
+   type: file
+   path: data/retours-culturels.json
+   format: json
+   list: true
+   fields:
+    - name: title
+      label: Titre
+      type: string
+      required: true
+    - name: date_label
+      label: "Date affichée (ex : 21 et 28 novembre 2026)"
+      type: string
+    - name: image
+      label: Affiche (image de la carte)
+      type: image
+    - name: position
+      label: Cadrage de l'image sur la carte
+      type: select
+      options:
+       values:
+        - value: "50% 0%"
+          label: Tout en haut
+        - value: "50% 30%"
+          label: Haut (par défaut)
+        - value: "50% 50%"
+          label: Centre
+    - name: description
+      label: Courte description sous le titre (facultatif, laisser vide pour ne rien afficher)
+      type: text
+    - name: detail
+      label: Texte affiché quand on clique sur Découvrir (facultatif)
+      type: text
+    - name: youtube
+      label: Lien YouTube de la vidéo (facultatif)
+      type: string
+    - name: teaser
+      label: Vidéo teaser en fichier mp4 (facultatif, moins de 4 Mo)
+      type: file
+      options:
+       extensions: [mp4]
+    - name: credits
+      label: Crédits photo
+      type: string
