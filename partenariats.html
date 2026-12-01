@@ -160,7 +160,7 @@ h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-backg
 
 <meta name="pinterest" content="nopin" />
 <link rel="modulepreload" href="/wp-content/plugins/gutenberg-core/v24.5.0/build/modules/interactivity/index.min.js?m=1795640164i&#038;ver=dc65100a2802734c9586" id="@wordpress/interactivity-js-modulepreload" fetchpriority="low">
-<meta name="description" content="Partenariats Quelques moments vécus avec nos partenaires. L&#039;instant mariées Édition 2, avec la boutique Élégance Mariage. Photos : Art Swan. Avant-première du Diable s&#039;habille en Prada 2 Au Family Cinéma, partenariat renaudXLouness : avec Renaud Aivaliotis (créateur de mode, Saint-Just-Saint-Rambert) et Lou&#039;ness (prêt-à-porter féminin, Andrézieux-Bouthéon). Coiffure : Nora Coiffure. Maquillage : Kemea Studio. Défilé de&hellip;" />
+<meta name="description" content="Partenariats Quelques moments vécus avec nos partenaires. L&#039;instant mariées Édition 2, avec la boutique Élégance Mariage. Photos : Art Swan. Avant-première du Diable s&#039;habille en Prada 2 Au Family Cinéma, partenariat Renaud X Lou Ness : avec Renaud Aivaliotis (créateur de mode, Saint-Just-Saint-Rambert) et Lou&#039;ness (prêt-à-porter féminin, Andrézieux-Bouthéon). Coiffure : Nora Coiffure. Maquillage : Kemea Studio. Défilé de&hellip;" />
 <style class="wp-fonts-local">
 @font-face{font-family:Inter;font-style:normal;font-weight:100 800;font-display:fallback;src:url('assets/fonts/inter.woff2') format('woff2');font-stretch:normal;}
 @font-face{font-family:Inter;font-style:italic;font-weight:100 800;font-display:fallback;src:url('assets/fonts/inter-i.woff2') format('woff2');font-stretch:normal;}
@@ -243,7 +243,7 @@ fetch('data/partenariats.json?v='+Date.now()).then(function(r){return r.json()})
   var ph=e.photos||[]; var cover=e.image||ph[0]||'';
   var c=cols[String(e.couleur||'').toLowerCase()]||'#6B162E';
   var n=ph.length;
-  h+='<button type="button" class="pt-card" data-i="'+i+'" style="--c:'+c+'"><span class="pt-img"'+(cover?' style="background-image:url(\''+esc(String(cover).replace(/^\//,''))+'\')"':'')+'></span>'+(e.category?'<span class="pt-cat">'+esc(e.category)+'</span>':'')+'<span class="pt-title">'+esc(e.title)+'</span>'+(e.subtitle?'<span class="pt-sub">'+esc(e.subtitle)+'</span>':'')+'<span class="pt-meta"><i></i><span>'+(e.credits?'<b>Crédits photo : '+esc(e.credits)+'</b><br>':'')+(e.info?esc(e.info)+'<br>':'')+n+' photo'+(n>1?'s':'')+'</span></span></button>';
+  h+='<button type="button" class="pt-card" data-i="'+i+'" style="--c:'+c+'"><span class="pt-img"'+(cover?' style="background-image:url(\''+esc(String(cover).replace(/^\//,''))+'\');background-position:'+esc(e.position||'50% 15%')+'"':'')+'></span>'+(e.category?'<span class="pt-cat">'+esc(e.category)+'</span>':'')+'<span class="pt-title">'+esc(e.title)+'</span>'+(e.subtitle?'<span class="pt-sub">'+esc(e.subtitle)+'</span>':'')+'<span class="pt-meta"><i></i><span>'+(e.credits?'<b>Crédits photo : '+esc(e.credits)+'</b><br>':'')+(e.info?esc(e.info)+'<br>':'')+n+' photo'+(n>1?'s':'')+'</span></span></button>';
  });
  box.innerHTML=h+'</div>';
  var lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');
