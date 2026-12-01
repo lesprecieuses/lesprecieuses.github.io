@@ -1,0 +1,25 @@
+media: assets
+content:
+  - name: agenda
+    label: Agenda
+    type: file
+    path: data/agenda.json
+    format: json
+    list: true
+    fields:
+      - name: title
+        label: Titre
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: place
+        label: Lieu
+        type: string
+      - name: description
+        label: Description
+        type: text
