@@ -28,6 +28,48 @@ content:
     - name: image
       label: Image (affiche)
       type: image
+    - name: credits
+      label: Crédits photo (nom du photographe ou de la photographe)
+      type: string
     - name: description
       label: Description
       type: text
+ - name: partenariats
+   label: Partenariats
+   type: file
+   path: data/partenariats.json
+   format: json
+   list: true
+   fields:
+    - name: title
+      label: Titre
+      type: string
+      required: true
+    - name: category
+      label: Catégorie (petit texte coloré, ex : Mariage)
+      type: string
+    - name: couleur
+      label: Couleur du titre de catégorie
+      type: select
+      options:
+       values: [Violet, Orange, Doré, Bordeaux]
+    - name: subtitle
+      label: Sous-titre
+      type: string
+    - name: info
+      label: Info (petite ligne, ex : Photos : Art Swan)
+      type: string
+    - name: credits
+      label: Crédits photo (nom du photographe, ex : Art Swan)
+      type: string
+      required: true
+    - name: description
+      label: Texte affiché sous la photo quand on ouvre la galerie
+      type: text
+    - name: image
+      label: Photo de couverture
+      type: image
+    - name: photos
+      label: Photos de la galerie
+      type: image
+      list: true
