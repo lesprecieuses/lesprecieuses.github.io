@@ -213,7 +213,7 @@ var css=document.createElement('style');css.textContent=`
 .tk-band span{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:700;font-size:1.15rem;letter-spacing:.04em}
 .tk::before,.tk::after{content:"";position:absolute;width:26px;height:26px;border-radius:50%;background:#fff;left:calc(16px + 31% * 0 + (100% - 32px) * .31 - 13px);z-index:2}
 .tk::before{top:-13px}.tk::after{bottom:-13px}
-@media(max-width:700px){.tk{flex-wrap:wrap}.tk-img{flex:1 1 100%;min-height:200px}.tk-img::after,.tk::before,.tk::after{display:none}.tk-body{flex:1 1 calc(100% - 62px)}}
+@media(max-width:700px){.tk{padding:8px;margin-bottom:22px;border-radius:10px}.tk-img{flex:0 0 36%;min-height:0}.tk-img::after{top:10px;bottom:10px;border-right-width:2px}.tk-body{padding:14px 12px}.tk-body h3{font-size:1rem;margin-bottom:10px;padding-top:10px;border-top-width:2px}.tk-meta{font-size:.8rem;line-height:1.5;margin-bottom:4px}.tk-desc{font-size:.8rem;line-height:1.45;margin-top:8px}.tk-foot{font-size:.75rem;margin-top:10px}.tk-band{flex:0 0 34px}.tk-band span{font-size:.8rem}.tk::before,.tk::after{width:18px;height:18px;left:calc(8px + (100% - 16px) * .36 - 9px)}.tk::before{top:-9px}.tk::after{bottom:-9px}#events h2.sect{font-size:1.5rem}}
 `;document.head.appendChild(css);
 fetch('data/agenda.json?v='+Date.now()).then(r=>r.json()).then(list=>{
  var box=document.getElementById('events');
