@@ -207,6 +207,7 @@ var css=document.createElement('style');css.textContent=`
 .tk-body h3{margin:0 0 14px;color:#2b1020;font-size:1.35rem;line-height:1.3;border-top:3px solid var(--c);padding-top:14px}
 .tk-meta{margin:0 0 6px;color:#444;font-size:.95rem;line-height:1.6}
 .tk-desc{margin:12px 0 0;color:#333;font-size:.95rem;line-height:1.55}
+.tk-credit{margin:8px 0 0;font-size:.82rem;color:#666;font-style:italic}
 .tk-foot{margin-top:16px;font-weight:600;color:#2b1020;font-size:.9rem}
 .tk-foot i{display:inline-block;width:6px;height:14px;background:var(--c);margin-right:8px;vertical-align:-2px}
 .tk-band{flex:0 0 62px;background:var(--c);color:var(--t);display:flex;align-items:center;justify-content:center;position:relative}
@@ -226,7 +227,7 @@ fetch('data/agenda.json?v='+Date.now()).then(r=>r.json()).then(list=>{
   var c=cols[k]||['#6B162E','#fff'];
   var img=e.image?'url(\''+esc(String(e.image).replace(/^\//,''))+'\')':'';
   var d=new Date(e.date+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  return '<article class="tk'+(c[2]?' tk-multi':'')+'" style="--c:'+c[0]+';--t:'+c[1]+'"><div class="tk-img"'+(img?' style="background-image:'+img+'"':'')+'></div><div class="tk-body"><div><h3>'+esc(e.title)+'</h3><p class="tk-meta"><strong>'+esc(d)+'</strong></p>'+(e.place?'<p class="tk-meta">'+esc(e.place)+'</p>':'')+(e.description?'<p class="tk-desc">'+esc(e.description)+'</p>':'')+'</div>'+(cat?'<div class="tk-foot"><i></i>'+(c[2]?'Partenariats':'Pôle '+esc(k))+'</div>':'')+'</div>'+(cat?'<div class="tk-band"><span>'+esc(cat.replace(/^pôle\s+/i,''))+'</span></div>':'<div class="tk-band"><span>Les Précieuses</span></div>')+'</article>'};
+  return '<article class="tk'+(c[2]?' tk-multi':'')+'" style="--c:'+c[0]+';--t:'+c[1]+'"><div class="tk-img"'+(img?' style="background-image:'+img+'"':'')+'></div><div class="tk-body"><div><h3>'+esc(e.title)+'</h3><p class="tk-meta"><strong>'+esc(d)+'</strong></p>'+(e.place?'<p class="tk-meta">'+esc(e.place)+'</p>':'')+(e.description?'<p class="tk-desc">'+esc(e.description)+'</p>':'')+(e.credits?'<p class="tk-credit">Crédits photo : '+esc(e.credits)+'</p>':'')+'</div>'+(cat?'<div class="tk-foot"><i></i>'+(c[2]?'Partenariats':'Pôle '+esc(k))+'</div>':'')+'</div>'+(cat?'<div class="tk-band"><span>'+esc(cat.replace(/^pôle\s+/i,''))+'</span></div>':'<div class="tk-band"><span>Les Précieuses</span></div>')+'</article>'};
  var head=function(t){return '<h2 class="sect">'+t+'</h2>'};
  if(!list||!list.length){box.innerHTML='<p class="has-text-align-center has-large-font-size" style="text-align:center">De nombreux événements à venir</p>';return}
  var today=new Date().toISOString().slice(0,10);
