@@ -1,1 +1,8 @@
-[]
+[
+  {
+    "title": "Événement test",
+    "date": "2026-12-01",
+    "place": "Annecy",
+    "description": "Test technique, à supprimer."
+  }
+]
