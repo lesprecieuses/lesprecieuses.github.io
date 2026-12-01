@@ -200,8 +200,14 @@ h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-backg
 fetch('data/agenda.json?v='+Date.now()).then(r=>r.json()).then(list=>{
  var box=document.getElementById('events');
  if(!list||!list.length){box.innerHTML='<p class="has-text-align-center has-large-font-size" style="text-align:center">De nombreux événements à venir</p>';return}
- list.sort((a,b)=>(a.date||'').localeCompare(b.date||''));
- box.innerHTML=list.map(e=>'<article style="margin:0 0 28px;padding:20px 24px;border-radius:18px;background:linear-gradient(135deg,#f6edf9,#fff3e6)"><h2 style="margin:0 0 6px;color:#6b162e;font-size:1.5rem">'+e.title+'</h2><p style="margin:0 0 8px;color:#fb5406"><strong>'+new Date(e.date+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+(e.place?' · '+e.place:'')+'</strong></p><p style="margin:0">'+(e.description||'')+'</p></article>').join('')
+ var today=new Date().toISOString().slice(0,10);
+ var card=function(e){return '<article style="margin:0 0 28px;padding:20px 24px;border-radius:18px;background:linear-gradient(135deg,#f6edf9,#fff3e6)"><h3 style="margin:0 0 6px;color:#6b162e;font-size:1.5rem">'+e.title+'</h3><p style="margin:0 0 8px;color:#fb5406"><strong>'+new Date(e.date+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+(e.place?' · '+e.place:'')+'</strong></p><p style="margin:0">'+(e.description||'')+'</p></article>'};
+ var head=function(t){return '<h2 style="color:#6b162e;text-align:center;margin:30px 0 20px">'+t+'</h2>'};
+ var up=list.filter(e=>(e.date||'')>=today).sort((a,b)=>a.date.localeCompare(b.date));
+ var past=list.filter(e=>(e.date||'')<today).sort((a,b)=>b.date.localeCompare(a.date));
+ var h=head('À venir')+(up.length?up.map(card).join(''):'<p style="text-align:center">De nombreux événements à venir</p>');
+ if(past.length)h+=head('Événements passés')+past.map(card).join('');
+ box.innerHTML=h
 }).catch(function(){document.getElementById('events').innerHTML='<p style="text-align:center">De nombreux événements à venir</p>'});
 </script></div></div>
 </main>
@@ -263,4 +269,3 @@ document.addEventListener('click',function(e){
 </script>
 </body>
 </html>
-
