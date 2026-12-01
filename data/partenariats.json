@@ -3,11 +3,11 @@
     "title": "L’instant mariées",
     "category": "Mariage",
     "couleur": "Violet",
-    "subtitle": "Édition 2, avec la boutique Élégance Mariage",
+    "subtitle": "Hiver 2025 · Avec la boutique Élégance Mariage",
     "info": "",
     "credits": "Art Swan",
-    "description": "Édition 2. Les Précieuses mettent à l’honneur la boutique Élégance Mariage, fidèles à leur mission : mettre en avant le talent des femmes.",
-    "image": "assets/img/39-maries-00.jpg",
+    "description": "Hiver 2025. Avec la boutique Élégance Mariage, mise à l’honneur par Les Précieuses, fidèles à leur mission : mettre en avant le talent des femmes.",
+    "image": "assets/img/41-maries-01.jpg",
     "photos": [
       "assets/img/39-maries-00.jpg",
       "assets/img/41-maries-01.jpg",
@@ -25,16 +25,17 @@
       "assets/img/53-maries-13.jpg",
       "assets/img/54-maries-14.jpg",
       "assets/img/55-maries-15.jpg"
-    ]
+    ],
+    "position": "50% 15%"
   },
   {
     "title": "Avant-première du Diable s’habille en Prada 2",
     "category": "Cinéma",
     "couleur": "Orange",
-    "subtitle": "Au Family Cinéma, partenariat renaudXLouness",
+    "subtitle": "Mardi 12 mai 2026 · Au Family Cinéma, partenariat renaudXLouness",
     "info": "Coiffure : Nora Coiffure · Maquillage : Kemea Studio",
     "credits": "Melody Zagarrio",
-    "description": "Au Family Cinéma, partenariat renaudXLouness : avec Renaud Aivaliotis (créateur de mode, Saint-Just-Saint-Rambert) et Lou’ness (prêt-à-porter féminin, Andrézieux-Bouthéon). Coiffure : Nora Coiffure. Maquillage : Kemea Studio. Les Précieuses figurent sur les photos, et l’une d’elles a également défilé comme mannequin lors du défilé. Une manière de mettre en avant le talent des femmes.",
+    "description": "Mardi 12 mai 2026. Au Family Cinéma, partenariat renaudXLouness : avec Renaud Aivaliotis (créateur de mode, Saint-Just-Saint-Rambert) et Lou’ness (prêt-à-porter féminin, Andrézieux-Bouthéon). Coiffure : Nora Coiffure. Maquillage : Kemea Studio. Les Précieuses figurent sur les photos, et l’une d’elles a également défilé comme mannequin lors du défilé. Une manière de mettre en avant le talent des femmes.",
     "image": "assets/img/56-cinema-00.jpg",
     "photos": [
       "assets/img/56-cinema-00.jpg",
@@ -46,7 +47,8 @@
       "assets/img/62-cinema-06.jpg",
       "assets/img/63-cinema-07.jpg",
       "assets/img/64-cinema-08.jpg"
-    ]
+    ],
+    "position": "50% 15%"
   },
   {
     "title": "Défilé de Renaud au château d’Essalois",
@@ -69,6 +71,7 @@
       "assets/img/73-chateau-08.jpg",
       "assets/img/74-chateau-09.jpg",
       "assets/img/75-chateau-10.jpg"
-    ]
+    ],
+    "position": "50% 15%"
   }
 ]
