@@ -22,5 +22,26 @@
     "description": "Défilé de mode « L’École d’Athènes » par Renaud Aivaliotis, au château d’Essalois. Une soirée d’exception au cœur du château, où la mode contemporaine dialogue avec les pierres millénaires d’Essalois. Défilé et cocktail, ouverture des portes à 19h30, 18 €. Les Précieuses ont collaboré à cet événement en contribuant à l’organisation et en faisant défiler des Précieuses, mises à l’honneur lors du défilé, pour mettre en avant le talent des femmes.",
     "category": "Partenariats",
     "image": "assets/img/1-defile-essalois.jpg"
+  },
+  {
+    "title": "Avant-première du Diable s’habille en Prada 2",
+    "date": "2026-05-12",
+    "place": "Family Cinéma",
+    "description": "Au Family Cinéma, partenariat renaudXLouness : avec Renaud Aivaliotis (créateur de mode, Saint-Just-Saint-Rambert) et Lou’ness (prêt-à-porter féminin, Andrézieux-Bouthéon). Coiffure : Nora Coiffure. Maquillage : Kemea Studio. Les Précieuses figurent sur les photos, et l’une d’elles a également défilé comme mannequin lors du défilé. Une manière de mettre en avant le talent des femmes.",
+    "category": "Partenariats",
+    "image": "assets/img/56-cinema-00.jpg",
+    "credits": "Melody Zagarrio",
+    "position": "50% 10%"
+  },
+  {
+    "title": "L’instant mariées",
+    "date": "2025-12-21",
+    "date_label": "Hiver 2025",
+    "place": "Boutique Élégance Mariage",
+    "description": "Avec la boutique Élégance Mariage, mise à l’honneur par Les Précieuses, fidèles à leur mission : mettre en avant le talent des femmes.",
+    "category": "Partenariats",
+    "image": "assets/img/41-maries-01.jpg",
+    "position": "50% 10%",
+    "credits": "Art Swan"
   }
 ]
