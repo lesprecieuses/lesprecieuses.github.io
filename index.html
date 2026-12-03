@@ -234,23 +234,29 @@ h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-backg
 .d .a-in .t{margin-top:0}
 </style><div class="x d"><section class="a-hero"><video autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback x-webkit-airplay="deny" poster="assets/img/film-accueil-poster.jpg?v=4"><source src="assets/film-accueil.mp4?v=5" type="video/mp4"></video><script>(function(){var hero=document.querySelector(".a-hero"),v=hero&&hero.querySelector("video");if(!v)return;
 var cv=document.createElement("canvas");cv.className="lp-cv";cv.width=1280;cv.height=720;cv.setAttribute("aria-hidden","true");hero.insertBefore(cv,v.nextSibling);var cx=cv.getContext("2d");
-function paint(img){try{cx.globalAlpha=1;cx.fillStyle="#45101f";cx.fillRect(0,0,1280,720);cx.globalAlpha=.7;cx.drawImage(img,0,0,1280,720)}catch(e){}}
+function paint(img,sx,sy,sw,sh){try{cx.globalAlpha=1;cx.fillStyle="#45101f";cx.fillRect(0,0,1280,720);cx.globalAlpha=.7;if(sw)cx.drawImage(img,sx,sy,sw,sh,0,0,1280,720);else cx.drawImage(img,0,0,1280,720)}catch(e){}}
+var mode="",started=false;
 var pi=new Image();pi.onload=function(){if(!started)paint(pi)};pi.src="assets/img/film-accueil-poster.jpg?v=4";
-var started=false,mode="",t0=0,busy=false;
-function draw(){if(v.readyState>=2){started=true;paint(v)}}
-function loop(){if(mode!=="play")return;draw();if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(loop);else requestAnimationFrame(loop)}
-function playing(){if(mode==="play")return;mode="play";loop()}
+function vloop(){if(mode!=="play")return;if(v.readyState>=2){started=true;paint(v)}if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(vloop);else requestAnimationFrame(vloop)}
+function playing(){if(mode==="play")return;mode="play";vloop()}
 v.addEventListener("playing",playing);
 function go(){try{v.muted=true;var p=v.play();if(p&&p.then)p.then(playing,function(){})}catch(e){}}
 v.muted=true;v.defaultMuted=true;v.setAttribute("muted","");v.setAttribute("playsinline","");v.removeAttribute("controls");
 go();["loadedmetadata","loadeddata","canplay","canplaythrough"].forEach(function(ev){v.addEventListener(ev,go)});
 ["click","touchstart","touchend","pointerdown","keydown"].forEach(function(ev){window.addEventListener(ev,go,{passive:true})});
 document.addEventListener("visibilitychange",go);window.addEventListener("pageshow",go);
-v.addEventListener("seeked",function(){busy=false;if(mode==="seek")draw()});
-function seekLoop(){if(mode!=="seek")return;var d=v.duration;if(d&&v.readyState>=1&&!busy&&!v.seeking){busy=true;try{v.currentTime=((performance.now()-t0)/1000)%d}catch(e){busy=false}}setTimeout(seekLoop,30)}
 setInterval(function(){if(v.paused||v.ended)go()},1500);
-setTimeout(function(){if(mode==="")return;},0);
-setTimeout(function(){if(mode==="play"&&!v.paused)return;if(mode!=="play"){mode="seek";t0=performance.now();seekLoop()}},1800);
+var N=458,PER=12,FPS=10,NS=39,W=800,H=450,sh={},cur=0,last=0;
+function url(i){return"assets/seq/s"+(i<9?"0":"")+(i+1)+".webp?v=6"}
+function want(i){i=(i%NS+NS)%NS;if(sh[i])return sh[i];var o={ok:false,img:new Image()};sh[i]=o;o.img.onload=function(){var f=function(){o.ok=true};if(o.img.decode){o.img.decode().then(f,f)}else f()};o.img.src=url(i);return o}
+function ready(i){var o=sh[(i%NS+NS)%NS];return !!(o&&o.ok)}
+function seq(now){if(mode!=="seq")return;var dt=Math.min(now-last,100);last=now;var f=Math.floor(cur/1000*FPS),si=Math.floor(f/PER);want(si);want(si+1);want(si+2);
+var nc=(cur+dt)%(N*1000/FPS),nf=Math.floor(nc/1000*FPS),ns=Math.floor(nf/PER);
+if(ready(ns)){cur=nc;f=nf;si=ns}
+if(ready(si)){var o=sh[si],k=f%PER;started=true;paint(o.img,(k%4)*W,Math.floor(k/4)*H,W,H)}
+for(var key in sh){var d=(key-si+NS)%NS;if(d>2&&d<NS-1){delete sh[key]}}
+requestAnimationFrame(seq)}
+setTimeout(function(){if(mode==="play"&&!v.paused)return;if(mode===""){mode="seq";cur=0;last=performance.now();requestAnimationFrame(seq)}},1500);
 })();</script><div class="a-in"><p class="t">Association loi 1901 : actions culturelles, bien-être, sociales et associatives.</p><h2>Les Précieuses</h2><p class="s">Une association de femmes, pour les femmes : faire briller les talents féminins, s&#8217;élever et apprendre ensemble, sortir de la solitude et créer des opportunités.</p><div class="x-btns"><a class="x-b1" href="mailto:asso.lesprecieuses@gmail.com?subject=Je%20souhaite%20rejoindre%20Les%20Pr%C3%A9cieuses">Nous rejoindre</a><a class="x-b2" href="nous-contacter.html">Nous contacter</a></div></div></section><div class="a-cards"><a class="a-card" href="pole-culturel.html" style="--c1:#9966c3;--c2:#6f4a94"><strong>Culturel</strong><span class="a-go">Découvrir &rarr;</span></a><a class="a-card" href="pole-bien-etre.html" style="--c1:#fb5406;--c2:#c43e02"><strong>Bien-être</strong><span class="a-go">Découvrir &rarr;</span></a><a class="a-card" href="pole-social.html" style="--c1:#fcb14e;--c2:#f08a1f"><strong>Social</strong><span class="a-go">Découvrir &rarr;</span></a><a class="a-card" href="pole-associatif.html" style="--c1:#8a1d3d;--c2:#6b162e"><strong>Associatif</strong><span class="a-go">Découvrir &rarr;</span></a></div><div style="height:1rem"></div></div>
 <div class="wp-block-group alignfull has-background has-global-padding is-layout-constrained wp-block-group-is-layout-constrained" style="background:linear-gradient(180deg,#ffffff 0%,#f3e9fa 100%);margin-top:3rem;padding-top:3rem;padding-bottom:3rem">
 <h2 class="wp-block-heading has-text-align-center has-text-color" style="color:#6b162e;font-size:clamp(1.6rem,4vw,2.2rem);text-align:center">Suivez-nous</h2>
