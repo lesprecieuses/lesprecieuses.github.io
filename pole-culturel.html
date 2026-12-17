@@ -223,6 +223,22 @@ ol,ul{box-sizing:border-box}:root :where(.wp-block-list.has-background){padding:
 
 
 <section id="retours" style="display:none"><div class="rt-wrap"><button class="rt-arrow rt-prev" aria-label="Précédent">‹</button><div class="rt-grid"></div><button class="rt-arrow rt-next" aria-label="Suivant">›</button></div><div class="rt-dots"></div></section>
+<dialog class="pef-lecture" id="pef-lecture" aria-labelledby="pef-ltitre"><article><button type="button" class="pef-close" aria-label="Fermer la lecture" autofocus>×</button><p class="pef-kicker">Les Précieuses × Le Parlement des Écrivaines Francophones</p><h2 id="pef-ltitre">Le corps des femmes</h2><figure><blockquote>Écrire, c’est parer les femmes d’un écrin de mots pour dire l’indicible complexité de sa condition, lever le voile du silence et briser les entraves sociales, politiques et historiques. Alors surgit la Voix, voix de la Femme rendue audible par l’écrit afin qu’elle s’élève en corps, contre l’injustice et l’obscurantisme.</blockquote><figcaption>(Mona Azzam)</figcaption></figure><p class="pef-detail" hidden></p></article></dialog>
+<style>
+#retours .rt-btn[aria-controls=pef-lecture]{display:inline-flex;align-items:center;gap:.7em;background:#6e3e92;color:#fff;min-height:44px;padding:.65rem 1.25rem;font-size:1rem}
+#retours .rt-btn[aria-controls=pef-lecture]::after{content:'→';font-size:1.05em}#retours .rt-btn[aria-controls=pef-lecture]:hover{background:#542971}
+.pef-lecture{position:fixed;inset:0;margin:auto;height:fit-content;box-sizing:border-box;width:min(44rem,calc(100% - 2rem));max-height:calc(100dvh - 2rem);padding:0;border:0;border-radius:1.5rem;background:#fff;color:#351646;box-shadow:0 18px 80px #180d2f4d}
+.pef-lecture .pef-detail{margin:1.25rem 0 0;white-space:pre-line;line-height:1.65}
+.pef-lecture::backdrop{background:#251438a1}
+.pef-lecture article{position:relative;padding:2.5rem 2.7rem 2.4rem}
+.pef-lecture .pef-close{position:absolute;top:.8rem;right:.8rem;width:44px;height:44px;cursor:pointer;border:0;border-radius:50%;color:#52296a;background:#f4ebfa;font:1.64rem/1 system-ui}
+.pef-lecture .pef-kicker{margin:0 2.4rem .42rem 0;font:650 .76rem/1.4 system-ui;color:#704489;letter-spacing:.04em}
+.pef-lecture h2{margin:0 2rem 1.3rem 0;font:700 clamp(1.5rem,4vw,2.35rem)/1.08 system-ui;letter-spacing:-.04em}
+.pef-lecture figure{margin:0;padding:1.4rem 1.6rem 1.35rem;background:#f8f2fb;border-inline-start:3px solid #9966c3;border-radius:0 1.1rem 1.1rem 0}
+.pef-lecture blockquote{margin:0;font:clamp(1.065rem,2.3vw,1.34rem)/1.53 Georgia,serif;text-wrap:pretty}
+.pef-lecture figcaption{margin-top:.82rem;color:#704489;font:650 .92rem/1.35 system-ui}
+@media(max-width:600px){.pef-lecture article{padding:1.35rem 1rem 1rem}.pef-lecture figure{padding:1rem .95rem 1.05rem}.pef-lecture .pef-close{top:.48rem;right:.48rem}}
+</style>
 <div id="rt-modal" class="rt-modal" hidden><div class="rt-panel" role="dialog" aria-modal="true"><button class="rt-close" aria-label="Fermer">×</button><div class="rt-body"></div></div></div>
 <style>
 #retours{position:relative;left:50%;width:100vw!important;max-width:none!important;margin:2.5rem -50vw!important;margin-left:-50vw!important;margin-right:-50vw!important;box-sizing:border-box}
@@ -273,7 +289,16 @@ fetch('data/retours-culturels.json',{cache:'no-cache'}).then(function(r){return 
   c.innerHTML='<div class="rt-img" style="background-image:url(\''+esc(e.image)+'\');background-position:'+esc(e.position||'50% 30%')+'"></div><div class="rt-txt">'+
    (e.date_label?'<div class="rt-date">'+esc(e.date_label)+'</div>':'')+'<h3 class="rt-title">'+esc(e.title)+'</h3>'+
    (e.description?'<p class="rt-desc">'+esc(e.description)+'</p>':'')+''+((e.detail||e.description||yt(e.youtube)||e.teaser)?'<button class="rt-btn" type="button">Découvrir</button>':'')+'</div>';
-  if(c.querySelector('.rt-btn')){c.querySelector('.rt-btn').onclick=c.querySelector('.rt-img').onclick=function(){open(e)}}else{c.querySelector('.rt-img').style.cursor='default'}
+  // Match this event by its title and theme, independently of carousel order.
+  if(e.title=="Les Précieuses × Le Parlement des Écrivaines Francophones" && e.theme=="Le corps des femmes"){
+   var d=document.getElementById('pef-lecture'), img=c.querySelector('.rt-img');
+   var previous=c.querySelector('.rt-btn'), btn=document.createElement('button');
+   btn.className='rt-btn';btn.type='button';btn.textContent='Découvrir';
+   btn.setAttribute('aria-haspopup','dialog');btn.setAttribute('aria-controls',d.id);
+   if(previous)previous.remove();c.querySelector('.rt-title').after(btn);
+   var detail=d.querySelector('.pef-detail');detail.textContent=e.detail||e.description||'';detail.hidden=!detail.textContent.trim();
+   btn.onclick=function(){d.showModal()};img.onclick=function(){btn.focus({preventScroll:true});btn.click()};
+  }else if(c.querySelector('.rt-btn')){c.querySelector('.rt-btn').onclick=c.querySelector('.rt-img').onclick=function(){open(e)}}else{c.querySelector('.rt-img').style.cursor='default'}
   g.appendChild(c)});
  var dots=sec.querySelector('.rt-dots');L.forEach(function(){dots.appendChild(document.createElement('i'))});
  function cur(){var w=g.firstChild.offsetWidth+24;return Math.max(0,Math.min(L.length-1,Math.round(g.scrollLeft/w)))}
@@ -282,6 +307,9 @@ fetch('data/retours-culturels.json',{cache:'no-cache'}).then(function(r){return 
  function go(d){var k=Math.max(0,Math.min(L.length-1,cur()+d));g.scrollTo({left:k*(g.firstChild.offsetWidth+24)})}
  sec.querySelector('.rt-prev').onclick=function(){go(-1)};sec.querySelector('.rt-next').onclick=function(){go(1)};
  if(L.length<2){sec.querySelectorAll('.rt-arrow,.rt-dots').forEach(function(x){x.style.display='none'})}
+ var pef=document.getElementById('pef-lecture');
+ pef.querySelector('.pef-close').onclick=function(){pef.close()};
+ pef.addEventListener('click',function(ev){if(ev.target===pef)pef.close()});
  var M=document.getElementById('rt-modal');document.body.appendChild(M);var B=M.querySelector('.rt-body');
  function open(e){var id=yt(e.youtube),tz=e.teaser||'';
   B.innerHTML=(e.date_label?'<div class="rt-date">'+esc(e.date_label)+'</div>':'')+'<h3>'+esc(e.title)+'</h3>'+
